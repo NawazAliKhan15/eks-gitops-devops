@@ -1,0 +1,53 @@
+replicaCount: 1
+
+image:
+  repository: AWS_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/eks-gitops-app
+  pullPolicy: Always
+  tag: "v1"
+
+imagePullSecrets: []
+
+nameOverride: "eks-gitops-app"
+fullnameOverride: "eks-gitops-app"
+
+serviceAccount:
+  create: true
+  automount: true
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+
+resources: {}
+
+livenessProbe:
+  httpGet:
+    path: /
+    port: http
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: http
+
+autoscaling:
+  enabled: false
+
+volumes: []
+volumeMounts: []
+
+nodeSelector: {}
+tolerations: []
+affinity: {}
+
+httpRoute:
+  enabled: false

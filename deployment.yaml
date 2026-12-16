@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eks-gitops-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eks-gitops-app
+  template:
+    metadata:
+      labels:
+        app: eks-gitops-app
+    spec:
+      containers:
+        - name: eks-gitops-app
+          image: AWS_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/eks-gitops-app:v1
+          ports:
+            - containerPort: 80

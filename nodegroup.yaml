@@ -1,0 +1,17 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: eks-gitops-cluster
+  region: us-east-1
+
+managedNodeGroups:
+  - name: gitops-workers
+    instanceType: t3.medium
+    desiredCapacity: 1
+    minSize: 1
+    maxSize: 2
+    privateNetworking: false
+    volumeSize: 20
+    iam:
+      instanceRoleARN: arn:aws:iam::AWS_ACCOUNT_ID:role/EKS-Worker-Node-Role

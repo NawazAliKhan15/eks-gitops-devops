@@ -1,0 +1,11 @@
+.env
+*.pem
+*.key
+.aws/
+.kube/
+kubeconfig
+credentials
+config
+*.log
+.DS_Store
+*.save
