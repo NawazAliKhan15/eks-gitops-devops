@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: AWS_ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/eks-gitops-app
   pullPolicy: Always
-  tag: "32183223b8d4f2a76721cd742ba613390b0cd93a"
+  tag: "8ccf37568558371e36f351ab447670207cb25ffa"
 
 imagePullSecrets: []
 
