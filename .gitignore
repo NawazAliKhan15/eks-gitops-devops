@@ -9,3 +9,7 @@ config
 *.log
 .DS_Store
 *.save
+
+# Local files - do not upload
+argocd-application.yaml
+apply
